@@ -1,10 +1,11 @@
 ﻿using GymManagmentSystem.Entities;
+using MVC04.Repositories.Interfaces;
 using System.Linq.Expressions;
 
 namespace MVC03.Repositories.Interfaces
 {
-    public interface IMemberShipRepository
+    public interface IMemberShipRepository:IGenaricRepository<MemberShip>
     {
-        Task<bool>AnyAsync(Expression<Func<MemberShip, bool>> predicate,CancellationToken ct=default);
+        Task<List<MemberShip>> GetAllMemberShipsWithMemberAndPlanAsync(Expression<Func<MemberShip,bool>>?predicate=null,CancellationToken ct=default);
     }
 }
